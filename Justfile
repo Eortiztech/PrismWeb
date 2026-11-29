@@ -93,10 +93,15 @@ test-asan:
 bundle config="release":
     ./build.sh {{config}}
 
+# Build drag-and-drop macOS Disk Image (.dmg) with PrismWeb.app and /Applications shortcut
+dmg config="release":
+    ./build.sh {{config}}
+    ./tools/package_dmg.sh {{config}}
+
 # Export Smoked-Obsidian + Cyan-to-Magenta Stream Deck icon pack
 export-deck out="build/StreamDeck":
     python3 tools/export_streamdeck_profile.py --out {{out}}
 
 clean:
     swift package clean
-    rm -rf .build/metal-check build/PrismWeb.app
+    rm -rf .build/metal-check build/PrismWeb.app build/dmg-staging build/*.dmg build/*.sha256

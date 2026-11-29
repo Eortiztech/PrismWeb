@@ -2,6 +2,8 @@
 .build/
 .swiftpm/
 build/
+*.dmg
+*.dmg.sha256
 *.air
 *.metallib
 

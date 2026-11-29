@@ -69,7 +69,23 @@ Every layer enforces mechanical architectural invariants via `just verify` and `
 
 ---
 
-## Quick Start & Verification
+## End-User Installation (macOS Drag & Drop `.dmg`)
+
+Don't want to compile from source? Download the prebuilt Apple Silicon installer directly:
+
+1. Download **`PrismWeb-macOS-arm64.dmg`** from the [**Latest GitHub Release**](https://github.com/Eortiztech/PrismWeb/releases/latest).
+2. Double-click **`PrismWeb-macOS-arm64.dmg`** to mount the installer volume in Finder.
+3. **Drag and drop `PrismWeb.app` onto the `Applications` folder shortcut** inside the window.
+4. Eject the disk image and launch **PrismWeb** from `/Applications` (or Spotlight).
+
+> **First-Launch Note (macOS Gatekeeper):** `PrismWeb.app` is signed with an ad-hoc Hardened Runtime signature rather than a paid Apple Developer ID certificate. If macOS displays an unverified-developer prompt on first launch, either **Control-click `PrismWeb.app` in `/Applications` → click `Open`**, or clear the quarantine attribute once in Terminal:
+> ```zsh
+> xattr -cr /Applications/PrismWeb.app
+> ```
+
+---
+
+## Developer Quick Start & Verification
 
 Requires **macOS 14.0+** (macOS 15+ Apple Silicon recommended), **Xcode / Swift 6.0+**, **`just`**, and **Python 3** (build/audit only; never bundled into `PrismWeb.app`).
 
@@ -83,7 +99,10 @@ python3 tools/oss_audit_scrub.py
 # 3. Build release PrismWeb.app with procedural Smoked-Obsidian AppIcon.icns & ad-hoc Hardened Runtime
 just bundle
 
-# 4. Export the Smoked-Obsidian + Cyan-to-Magenta 3-page Elgato Stream Deck icon pack
+# 4. Package the end-user drag-and-drop macOS Disk Image (build/PrismWeb-macOS-arm64.dmg)
+just dmg
+
+# 5. Export the Smoked-Obsidian + Cyan-to-Magenta 3-page Elgato Stream Deck icon pack
 just export-deck
 ```
 
