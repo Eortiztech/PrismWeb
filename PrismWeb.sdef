@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="PrismWeb Terminology">
+    <suite name="PrismWeb Suite" code="PRSM" description="Native automation and Stream Deck control surface for PrismWeb.">
+        <class name="application" code="capp" description="The PrismWeb browser application.">
+            <cocoa class="NSApplication"/>
+            <property name="URL" code="pURL" type="text" access="rw" description="Sanitized URL of the active standard tab (redacted on relay tabs).">
+                <cocoa key="scriptingActiveURL"/>
+            </property>
+            <property name="name" code="pnam" type="text" access="r" description="Title of the active standard tab (redacted on relay tabs).">
+                <cocoa key="scriptingActiveTabName"/>
+            </property>
+        </class>
+
+        <command name="open sanitized url" code="PRSMopur" description="De-AMP, sanitize, upgrade to HTTPS, and load a URL.">
+            <cocoa class="OpenSanitizedURLCommand"/>
+            <direct-parameter type="text" description="Raw URL to sanitize and open."/>
+        </command>
+
+        <command name="forget site" code="PRSMfgts" description="Erase local history, cookies, and WebKit storage for a registrable domain.">
+            <cocoa class="ForgetSiteCommand"/>
+            <direct-parameter type="text" optional="yes" description="Optional host or URL to forget."/>
+            <result type="text" description="JSON summary payload."/>
+        </command>
+
+        <command name="toggle devtools" code="PRSMdvtl" description="Toggle the 5-tab PrismDevTools drawer (Opt+Cmd+I).">
+            <cocoa class="ToggleDevToolsCommand"/>
+        </command>
+
+        <command name="pick color" code="PRSMpkcl" description="Launch native NSColorSampler eyedropper with WCAG 2.1 contrast and OKLCH (Opt+Shift+Cmd+P).">
+            <cocoa class="PickColorCommand"/>
+        </command>
+
+        <command name="media handoff" code="PRSMmhof" description="Hand off active media stream to libmpv/Metal with automatic DRM fallback.">
+            <cocoa class="MediaHandoffCommand"/>
+        </command>
+
+        <command name="export markdown" code="PRSMexmd" description="Extract active page DOM to YAML-frontmatter Markdown via CoreC (Opt+Cmd+E).">
+            <cocoa class="ExportMarkdownCommand"/>
+        </command>
+
+        <command name="toggle scripts" code="PRSMtgjs" description="Toggle page JavaScript execution for the active tab (Ctrl+Opt+Cmd+J).">
+            <cocoa class="ToggleScriptsCommand"/>
+        </command>
+
+        <command name="reset tab" code="PRSMrstb" description="Scrub and reset the active tab to the Start Page.">
+            <cocoa class="ResetTabCommand"/>
+        </command>
+    </suite>
+</dictionary>

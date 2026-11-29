@@ -1,0 +1,2 @@
+# Native DevTools Suite Specification
+Defines 5-tab dockable native DevTools (`Opt+Cmd+I`), zero-allocation C17 network (1,024) & console (512) ring buffers, HAR 1.2 & cURL exporters (`devtools_engine.c`), Metal Box-Model/Grid/Flexbox overlay (`overlay_types.h` + `DevToolsOverlayRenderer.swift`), Responsive Design Mode (`Opt+Cmd+M`), `NSColorSampler` WCAG 2.1/OKLCH eyedropper (`Opt+Shift+Cmd+P`), and Computed Font Inspector with `webView.isInspectable = false` enforced on relay tabs.

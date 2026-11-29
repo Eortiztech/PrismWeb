@@ -1,0 +1,45 @@
+# Build artifacts & SwiftPM caches
+.build/
+.swiftpm/
+build/
+*.air
+*.metallib
+
+# Xcode & macOS metadata
+*.xcuserstate
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon intermediate sets
+*.iconset/
+
+# Local user data, databases & privacy-sensitive exports
+*.dat
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+bookmarks.json
+dashboard.json
+history.json
+ua_manifest.json
+shield_rules.json
+UserData/
+LocalData/
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Python caches
+__pycache__/
+*.py[cod]
