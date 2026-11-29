@@ -1,0 +1,32 @@
+# Author: Eric Luis Ortiz (https://www.linkedin.com/in/eortiztech/)
+# SPDX-License-Identifier: MIT
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  macos-verify:
+    name: C17, Metal ABI, OSS Audit & Swift 6 Suite (macOS 15)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Open-Source Cleanroom & SPDX Audit
+        run: python3 tools/oss_audit_scrub.py
+
+      - name: Run Deterministic Verification Oracle & C17 Header Checks
+        run: python3 tools/verify_oracle.py
+
+      - name: Build PrismWeb with Swift 6 Strict Concurrency
+        run: swift build -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
+
+      - name: Run Swift Test Suite
+        run: swift test

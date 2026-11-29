@@ -9,18 +9,20 @@
   Built from scratch in <strong>Pure ISO C17</strong>, <strong>Metal 4</strong>, and <strong>Swift 6.2 Strict Concurrency</strong> — with <strong>Zero Third-Party Dependencies</strong>.
 </p>
 
+[![CI](https://github.com/Eortiztech/PrismWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/Eortiztech/PrismWeb/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 <p align="center">
   <img src="https://img.shields.io/badge/Swift-6.2_Strict_Concurrency-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 6.2" />
   <img src="https://img.shields.io/badge/Core-Pure_ISO_C17-A8B9CC?style=flat-square&logo=c&logoColor=black" alt="ISO C17" />
   <img src="https://img.shields.io/badge/GPU-Metal_4_Zero--Copy-00F5FF?style=flat-square&logo=apple&logoColor=black" alt="Metal 4" />
   <img src="https://img.shields.io/badge/Platform-macOS_15%2B_(14.0%2B_SDK)-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 15+" />
   <img src="https://img.shields.io/badge/Dependencies-0_Third--Party-22C55E?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/License-MIT-8B5CF6?style=flat-square" alt="MIT License" />
 </p>
 
 <p align="center">
-  Authored by <strong>Eric Ortiz</strong> ·
-  <a href="https://github.com/eortiztech">GitHub (@eortiztech)</a> ·
+  Authored by <strong>Eric Luis Ortiz</strong> ·
+  <a href="https://github.com/Eortiztech">GitHub (@Eortiztech)</a> ·
   <a href="https://www.linkedin.com/in/eortiztech/">LinkedIn</a>
 </p>
 
