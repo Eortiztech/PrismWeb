@@ -25,14 +25,18 @@ public actor HistoryStore {
         var scratch = [UInt8](repeating: 0, count: max(4096, rawURL.utf8.count * 4 + 1024))
         let uBytes = Array(rawURL.utf8)
         let tBytes = Array(title.utf8)
+        let eng = engine
         var recorded = false
         scratch.withUnsafeMutableBufferPointer { sb in
             guard let arena = pw_arena_create_in_buffer(sb.baseAddress, sb.count) else { return }
-            uBytes.withUnsafeBufferPointer { ub in
-                tBytes.withUnsafeBufferPointer { tb in
-                    let uv = pw_str_view_t(data: ub.baseAddress?.withMemoryRebound(to: CChar.self, capacity: ub.count) { $0 }, len: ub.count)
-                    let tv = pw_str_view_t(data: tb.baseAddress?.withMemoryRebound(to: CChar.self, capacity: tb.count) { $0 }, len: tb.count)
-                    _ = core_history_record_visit(engine, arena, uv, tv, visitedAt, false, &recorded)
+            uBytes.withUnsafeBytes { uRaw in
+                let uPtr = uRaw.baseAddress?.assumingMemoryBound(to: CChar.self)
+                let uLen = uRaw.count
+                tBytes.withUnsafeBytes { tRaw in
+                    let tPtr = tRaw.baseAddress?.assumingMemoryBound(to: CChar.self)
+                    let uv = pw_str_view_t(data: uPtr, len: uLen)
+                    let tv = pw_str_view_t(data: tPtr, len: tRaw.count)
+                    _ = core_history_record_visit(eng, arena, uv, tv, visitedAt, false, &recorded)
                 }
             }
         }

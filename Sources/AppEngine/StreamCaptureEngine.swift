@@ -300,7 +300,18 @@ public actor StreamCaptureEngine {
         activeExport = box
         defer { activeExport = nil }
 
-        try await exporter.export(to: destinationURL, as: .mp4)
+        if #available(macOS 15.0, *) {
+            try await exporter.export(to: destinationURL, as: .mp4)
+        } else {
+            await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                box.session.exportAsynchronously {
+                    cont.resume()
+                }
+            }
+            if let err = box.session.error {
+                throw err
+            }
+        }
         return destinationURL
     }
 
