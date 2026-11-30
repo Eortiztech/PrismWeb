@@ -9,7 +9,7 @@
   Built from scratch in <strong>Pure ISO C17</strong>, <strong>Metal 4</strong>, and <strong>Swift 6.2 Strict Concurrency</strong> — with <strong>Zero Third-Party Dependencies</strong>.
 </p>
 
-[![CI](https://github.com/Eortiztech/PrismWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/Eortiztech/PrismWeb/actions/workflows/ci.yml)
+[![CI](https://github.com/Eortiztech/PrismWeb/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Eortiztech/PrismWeb/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 <p align="center">
